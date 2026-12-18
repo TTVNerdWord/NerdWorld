@@ -6,7 +6,8 @@ website and every source index.
 
 **Repository:** https://github.com/TTVNerdWord/NerdWorld
 
-**Pretty landing page:** https://ttvnnerdword.github.io/NerdWorld/
+**Landing pages:** [GitHub Pages](https://ttvnnerdword.github.io/NerdWorld/) ·
+[raw.githack preview](https://raw.githack.com/TTVNerdWord/NerdWorld/gh-pages/index.html)
 
 The package files are always available straight from the generated `gh-pages`
 branch on GitHub's raw CDN, even when GitHub Pages has one of its occasional
@@ -127,6 +128,7 @@ Generated files include:
 - `esign.json`, `feather.json`, `scarlet.json`, `gbox.json` — other client formats.
 - `Packages`, `Packages.gz`, `Packages.bz2`, `Packages.xz`, `Release` — APT repo metadata.
 - `tweaks.json` and `packages.json` — JSON summaries used by the landing page.
+- `site-info.json` — canonical source URLs used by the landing page.
 - `pool/main/*.deb`, `ipas/*.ipa`, `dylibs/*.dylib`, `icons/*` — downloadable files.
 
 The generator needs Python 3.9+ and `dpkg-deb` (included on Ubuntu runners).

@@ -176,8 +176,24 @@ const renderDylibs = (tweaks) => {
   )));
 };
 
-Promise.allSettled([getJSON("apps.json"), getJSON("packages.json"), getJSON("tweaks.json")]).then((results) => {
-  const [appsResult, packagesResult, tweaksResult] = results;
+Promise.allSettled([getJSON("site-info.json"), getJSON("apps.json"), getJSON("packages.json"), getJSON("tweaks.json")]).then((results) => {
+  const [siteResult, appsResult, packagesResult, tweaksResult] = results;
+  if (siteResult.status === "fulfilled") {
+    const site = siteResult.value;
+    const canonicalIds = {
+      "alt-url": site.sources && site.sources.apps,
+      "apt-url": site.sources && site.sources.apt,
+      "esign-url": site.sources && site.sources.esign,
+      "feather-url": site.sources && site.sources.feather,
+      "scarlet-url": site.sources && site.sources.scarlet,
+      "gbox-url": site.sources && site.sources.gbox,
+    };
+    for (const [id, value] of Object.entries(canonicalIds)) {
+      const element = document.getElementById(id);
+      if (element && value) element.textContent = value;
+    }
+    if (githubLink && site.website) githubLink.href = site.website;
+  }
   if (appsResult.status === "fulfilled") renderApps(appsResult.value.apps || []);
   else appendEmpty(document.getElementById("app-list"), "Could not load apps.json.");
   if (packagesResult.status === "fulfilled") renderPackages(packagesResult.value.packages || []);

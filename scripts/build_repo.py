@@ -1063,6 +1063,24 @@ def build_repository(
         output / "packages.json",
         {"generatedAt": generated_at, "packages": package_records},
     )
+    write_json(
+        output / "site-info.json",
+        {
+            "name": config["name"],
+            "baseUrl": config["baseUrl"],
+            "website": config.get("website", ""),
+            "updatedAt": generated_at,
+            "sources": {
+                "apt": config["baseUrl"] + "/",
+                "apps": url_for(config["baseUrl"], "apps.json"),
+                "esign": url_for(config["baseUrl"], "esign.json"),
+                "feather": url_for(config["baseUrl"], "feather.json"),
+                "scarlet": url_for(config["baseUrl"], "scarlet.json"),
+                "gbox": url_for(config["baseUrl"], "gbox.json"),
+                "tweaks": url_for(config["baseUrl"], "tweaks.json"),
+            },
+        },
+    )
 
     info(
         f"Built {len(apps)} app(s), {len(package_records)} package(s), "
