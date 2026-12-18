@@ -31,6 +31,60 @@ const getJSON = async (name) => {
   return response.json();
 };
 
+const toast = document.getElementById("toast");
+let toastTimer;
+const showToast = (message) => {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+};
+
+const fallbackCopy = (value) => {
+  const area = document.createElement("textarea");
+  area.value = value;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let worked = false;
+  try { worked = document.execCommand("copy"); } catch (_) { worked = false; }
+  area.remove();
+  return worked;
+};
+
+const copyValue = async (value) => {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else if (!fallbackCopy(value)) {
+      throw new Error("copy failed");
+    }
+    showToast("Copied to clipboard");
+  } catch (_) {
+    showToast("Select the URL and copy it manually");
+  }
+};
+
+const sourceIds = {
+  "alt-url": absolute("apps.json"),
+  "apt-url": absolute("./"),
+  "esign-url": absolute("esign.json"),
+  "feather-url": absolute("feather.json"),
+  "scarlet-url": absolute("scarlet.json"),
+  "gbox-url": absolute("gbox.json"),
+};
+for (const [id, value] of Object.entries(sourceIds)) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = value;
+}
+document.addEventListener("click", (event) => {
+  const button = event.target.closest(".copy-button");
+  if (!button) return;
+  const target = document.getElementById(button.dataset.copyTarget);
+  if (target) copyValue(target.textContent);
+});
+
 const appendEmpty = (container, message) => {
   container.replaceChildren(node("p", { class: "empty", text: message }));
 };
@@ -121,8 +175,23 @@ const renderDylibs = (tweaks) => {
   )));
 };
 
-Promise.allSettled([getJSON("apps.json"), getJSON("packages.json"), getJSON("tweaks.json")]).then((results) => {
-  const [appsResult, packagesResult, tweaksResult] = results;
+Promise.allSettled([getJSON("site-info.json"), getJSON("apps.json"), getJSON("packages.json"), getJSON("tweaks.json")]).then((results) => {
+  const [siteResult, appsResult, packagesResult, tweaksResult] = results;
+  if (siteResult.status === "fulfilled") {
+    const site = siteResult.value;
+    const canonicalIds = {
+      "alt-url": site.sources && site.sources.apps,
+      "apt-url": site.sources && site.sources.apt,
+      "esign-url": site.sources && site.sources.esign,
+      "feather-url": site.sources && site.sources.feather,
+      "scarlet-url": site.sources && site.sources.scarlet,
+      "gbox-url": site.sources && site.sources.gbox,
+    };
+    for (const [id, value] of Object.entries(canonicalIds)) {
+      const element = document.getElementById(id);
+      if (element && value) element.textContent = value;
+    }
+  }
   if (appsResult.status === "fulfilled") renderApps(appsResult.value.apps || []);
   else appendEmpty(document.getElementById("app-list"), "Could not load apps.json.");
   if (packagesResult.status === "fulfilled") renderPackages(packagesResult.value.packages || []);
