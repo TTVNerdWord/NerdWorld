@@ -17,5 +17,3 @@ My repo ok.
 | **Scarlet** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/scarlet.json` |
 | **GBox** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/gbox.json` |
 | **LiveContainer raw tweaks** | Open `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/tweaks.json`, download a `.dylib`, then import it in LiveContainer's Tweaks tab. |
-
-The landing page also shows these source URLs with copy buttons. The NerdWorld icon is published as the repository icon for Sileo, Zebra, SideStore, and AltStore-compatible sources.
