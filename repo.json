@@ -1,0 +1,14 @@
+{
+  "name": "NerdWorld",
+  "identifier": "com.nerdword.nerdworld",
+  "subtitle": "Tweaks, apps, and more from NerdWord.",
+  "description": "NerdWorld is an automatically updated home for NerdWord's iOS tweaks and sideloadable apps.",
+  "author": "NerdWord",
+  "maintainer": "NerdWord <nerdwordtwitch@gmail.com>",
+  "developerName": "NerdWord",
+  "tintColor": "#8B5CF6",
+  "website": "https://github.com/TTVNerdWord/NerdWorld",
+  "baseUrl": "https://ttvnnerdword.github.io/NerdWorld",
+  "icon": "assets/icon.png",
+  "header": "assets/header.png"
+}
