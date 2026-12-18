@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NerdWorld — tweaks and sideloadable apps from NerdWord.">
+  <meta name="description" content="NerdWorld — tweaks and apps from NerdWord.">
   <meta name="theme-color" content="#080b19">
   <title>NerdWorld</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
@@ -18,58 +18,16 @@
     <div class="hero-copy">
       <p class="eyebrow">Independent iOS repository</p>
       <h1>Nerd<span>World</span></h1>
-      <p class="lede">Tweaks, apps, and experiments from NerdWord. Drop a file in the repo, push, and every supported client gets the update.</p>
+      <p class="lede">Tweaks, apps, and experiments from NerdWord.</p>
     </div>
     <a class="button button-quiet" id="github-link" href="https://github.com/TTVNerdWord/NerdWorld">View on GitHub</a>
   </header>
 
   <main class="shell">
-    <section aria-labelledby="add-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Choose your client</p>
-          <h2 id="add-heading">Add NerdWorld</h2>
-        </div>
-        <p class="section-note">Copy one of these URLs and add it as a source in the matching app.</p>
-      </div>
-
-      <div class="source-grid">
-        <article class="source-card">
-          <div class="card-top"><span class="icon-badge purple">A</span><h3>AltStore · SideStore · LiveContainer</h3></div>
-          <p>AltStore-style app source. SideStore and LiveContainer read the same <code>apps.json</code>.</p>
-          <div class="url-row"><code id="alt-url">apps.json</code><button class="copy-button" type="button" data-copy-target="alt-url" aria-label="Copy AltStore source URL">Copy</button></div>
-        </article>
-
-        <article class="source-card">
-          <div class="card-top"><span class="icon-badge blue">S</span><h3>Sileo · Zebra · APT</h3></div>
-          <p>Package repository for rootless debs and auto-packaged dylib tweaks.</p>
-          <div class="url-row"><code id="apt-url">./</code><button class="copy-button" type="button" data-copy-target="apt-url" aria-label="Copy APT repository URL">Copy</button></div>
-        </article>
-
-        <article class="source-card">
-          <div class="card-top"><span class="icon-badge orange">E</span><h3>ESign</h3></div>
-          <p>The ESign-compatible app source with the latest IPA for each app.</p>
-          <div class="url-row"><code id="esign-url">esign.json</code><button class="copy-button" type="button" data-copy-target="esign-url" aria-label="Copy ESign source URL">Copy</button></div>
-        </article>
-      </div>
-
-      <details class="more-sources">
-        <summary>Also available for Feather, Scarlet, and GBox</summary>
-        <div class="mini-grid">
-          <div class="mini-source"><h4>Feather</h4><div class="url-row"><code id="feather-url">feather.json</code><button class="copy-button" type="button" data-copy-target="feather-url">Copy</button></div></div>
-          <div class="mini-source"><h4>Scarlet</h4><div class="url-row"><code id="scarlet-url">scarlet.json</code><button class="copy-button" type="button" data-copy-target="scarlet-url">Copy</button></div></div>
-          <div class="mini-source"><h4>GBox</h4><div class="url-row"><code id="gbox-url">gbox.json</code><button class="copy-button" type="button" data-copy-target="gbox-url">Copy</button></div></div>
-        </div>
-      </details>
-    </section>
-
     <section aria-labelledby="apps-heading">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Sideload</p>
-          <h2 id="apps-heading">Apps</h2>
-        </div>
-        <p class="section-note"><span id="app-count">0</span> in the source</p>
+        <h2 id="apps-heading">Apps</h2>
+        <p class="section-note"><span id="app-count">0</span> published</p>
       </div>
       <div class="items" id="app-list">
         <p class="empty">Loading apps…</p>
@@ -78,11 +36,8 @@
 
     <section aria-labelledby="packages-heading">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Jailbreak</p>
-          <h2 id="packages-heading">Packages</h2>
-        </div>
-        <p class="section-note"><span id="package-count">0</span> for Sileo / Zebra</p>
+        <h2 id="packages-heading">Packages</h2>
+        <p class="section-note"><span id="package-count">0</span> published</p>
       </div>
       <div class="items" id="package-list">
         <p class="empty">Loading packages…</p>
@@ -91,11 +46,8 @@
 
     <section aria-labelledby="tweaks-heading">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Raw libraries</p>
-          <h2 id="tweaks-heading">Dylib tweaks</h2>
-        </div>
-        <p class="section-note"><span id="dylib-count">0</span> available to download</p>
+        <h2 id="tweaks-heading">Dylib tweaks</h2>
+        <p class="section-note"><span id="dylib-count">0</span> published</p>
       </div>
       <div class="items" id="dylib-list">
         <p class="empty">Loading tweaks…</p>
@@ -104,11 +56,9 @@
   </main>
 
   <footer class="shell footer">
-    <p>Generated automatically from <code>ipas/</code>, <code>debs/</code>, and <code>dylibs/</code>.</p>
-    <p><a href="https://github.com/TTVNerdWord/NerdWorld">Source</a> · <a href="tweaks.json">tweaks.json</a> · <a href="packages.json">packages.json</a> · <a href="Release">APT Release</a></p>
+    <p>NerdWorld</p>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js" defer></script>
 </body>
 </html>

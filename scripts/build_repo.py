@@ -884,6 +884,7 @@ def _save_deb_and_index(
     output: Path,
     packages_dir: Path,
     seen: dict[tuple[str, str, str], dict[str, Any]],
+    config: dict[str, Any],
 ) -> dict[str, Any] | None:
     control = read_deb_control(source)
     package = control["Package"].strip()
@@ -915,6 +916,22 @@ def _save_deb_and_index(
     digests = file_digests(dest)
     relative = dest.relative_to(output).as_posix()
     fields = dict(control)
+    icon_url: str | None = None
+    meta = optional_sidecar(source) if origin == "deb" else {}
+    icon = meta.get("icon")
+    if icon is not None:
+        if not isinstance(icon, str) or not icon.strip():
+            raise BuildError(f"{source.name}: icon must be a non-empty asset path.")
+        icon = icon.strip()
+        asset_dir = (Path(config["_root"]) / "assets").resolve()
+        icon_path = (Path(config["_root"]) / icon).resolve()
+        try:
+            icon_path.relative_to(asset_dir)
+        except ValueError as exc:
+            raise BuildError(f"{source.name}: icon must be inside assets/.") from exc
+        _asset_bytes(Path(config["_root"]), icon, f"icon for {source.name}")
+        icon_url = url_for(config["baseUrl"], icon)
+        fields["Icon"] = icon_url
     for generated_field in (
         "Filename",
         "Size",
@@ -941,6 +958,7 @@ def _save_deb_and_index(
         "filename": dest_name,
         "size": dest.stat().st_size,
         "sha256": digests["sha256"],
+        "iconURL": icon_url,
         "relativeURL": relative,
         "fields": fields,
         "origin": origin,
@@ -967,7 +985,7 @@ def build_apt_repository(
         if path.is_file() and path.suffix.lower() == ".deb" and not path.name.startswith("."):
             candidates.append((path, "deb"))
     for source, origin in candidates:
-        record = _save_deb_and_index(source, origin, output, pool, seen)
+        record = _save_deb_and_index(source, origin, output, pool, seen, config)
         if record is None:
             continue
         record["downloadURL"] = url_for(base, record.pop("relativeURL"))

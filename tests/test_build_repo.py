@@ -255,6 +255,20 @@ class NerdWorldBuildTests(unittest.TestCase):
             digest = hashlib.sha256(compressed).hexdigest()
             self.assertIn(f" {digest} {len(compressed)} {name}", (self.output / "Release").read_text())
 
+    def test_deb_sidecar_adds_icon_to_apt_and_package_listing(self):
+        source = self.root / "debs/TestTweak_1.2.3_iphoneos-arm64.deb"
+        write_deb(source, "com.example.testtweak", "1.2.3", "Test Tweak")
+        source.with_suffix(".json").write_text(
+            json.dumps({"icon": "assets/nettools.png"}), encoding="utf-8"
+        )
+        self.build()
+        icon_url = self.base_url + "/assets/nettools.png"
+        packages = (self.output / "Packages").read_text(encoding="utf-8")
+        self.assertIn("Icon: " + icon_url + "\n", packages)
+        record = self.load("packages.json")["packages"][0]
+        self.assertEqual(record["iconURL"], icon_url)
+        self.assertTrue((self.output / "assets/nettools.png").is_file())
+
     def test_dylib_sidecar_metadata_builds_installable_rootless_deb(self):
         source = self.root / "dylibs/My Tweak.dylib"
         fake_dylib(source)
