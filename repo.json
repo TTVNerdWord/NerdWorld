@@ -7,8 +7,8 @@
   "maintainer": "NerdWord <nerdwordtwitch@gmail.com>",
   "developerName": "NerdWord",
   "tintColor": "#8B5CF6",
-  "website": "https://github.com/TTVNerdWord/NerdWorld",
-  "baseUrl": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages",
+  "website": "https://ttvnnerdword.github.io/NerdWorld/",
+  "baseUrl": "https://ttvnnerdword.github.io/NerdWorld",
   "icon": "assets/icon.png",
   "header": "assets/header.png"
 }
