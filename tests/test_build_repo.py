@@ -137,6 +137,10 @@ class NerdWorldBuildTests(unittest.TestCase):
         self.assertEqual((result["apps"], result["packages"], result["dylibs"]), (0, 0, 0))
         self.assertTrue((self.output / "index.html").is_file())
         self.assertTrue((self.output / ".nojekyll").is_file())
+        self.assertEqual(
+            (self.output / "CydiaIcon.png").read_bytes(),
+            (self.root / "assets/icon.png").read_bytes(),
+        )
         self.assertEqual((self.output / "Packages").read_bytes(), b"")
         self.assertEqual(json.loads((self.output / "apps.json").read_text())["apps"], [])
         self.assertEqual(json.loads((self.output / "tweaks.json").read_text())["tweaks"], [])

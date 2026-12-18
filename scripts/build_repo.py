@@ -1066,6 +1066,9 @@ def build_repository(
     config["_timestamp"] = datetime.now(timezone.utc)
     clean_output(output, root)
     copy_static(root, output)
+    if config.get("icon"):
+        # Sileo and Zebra use this well-known root filename for the repo icon.
+        shutil.copyfile(root / str(config["icon"]), output / "CydiaIcon.png")
     apps = build_app_catalog(root, output, config)
     app_sources = build_app_sources(apps, config)
     with tempfile.TemporaryDirectory(prefix="nerdworld-") as temp_name:
