@@ -4,19 +4,26 @@ NerdWorld is a self-updating static repo for iOS apps and jailbreak tweaks. Put
 files in the right folder, push to `main`, and GitHub Actions rebuilds the
 website and every source index.
 
-**Live site:** https://ttvnnerdword.github.io/NerdWorld/
+**Repository:** https://github.com/TTVNerdWord/NerdWorld
+
+**Pretty landing page:** https://ttvnnerdword.github.io/NerdWorld/
+
+The package files are always available straight from the generated `gh-pages`
+branch on GitHub's raw CDN, even when GitHub Pages has one of its occasional
+account/cache hiccups. Use the raw URLs below when adding a source. The landing
+page reads the same generated files.
 
 ## Add a source
 
 | Client | What to add |
 | --- | --- |
-| **Sileo / Zebra / APT** | `https://ttvnnerdword.github.io/NerdWorld/` |
-| **SideStore / AltStore / LiveContainer** | `https://ttvnnerdword.github.io/NerdWorld/apps.json` |
-| **ESign** | `https://ttvnnerdword.github.io/NerdWorld/esign.json` |
-| **Feather** | `https://ttvnnerdword.github.io/NerdWorld/feather.json` |
-| **Scarlet** | `https://ttvnnerdword.github.io/NerdWorld/scarlet.json` |
-| **GBox** | `https://ttvnnerdword.github.io/NerdWorld/gbox.json` |
-| **LiveContainer raw tweaks** | Open `tweaks.json` on the site and download a `.dylib`, then import it in LiveContainer's Tweaks tab. |
+| **Sileo / Zebra / APT** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/` |
+| **SideStore / AltStore / LiveContainer** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/apps.json` |
+| **ESign** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/esign.json` |
+| **Feather** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/feather.json` |
+| **Scarlet** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/scarlet.json` |
+| **GBox** | `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/gbox.json` |
+| **LiveContainer raw tweaks** | Open `https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/tweaks.json`, download a `.dylib`, then import it in LiveContainer's Tweaks tab. |
 
 The landing page shows all of these URLs with copy buttons.
 
@@ -110,8 +117,9 @@ re-sign imported tweaks itself.
 ## How it works
 
 `.github/workflows/pages.yml` runs `scripts/build_repo.py` on every push to
-`main`, then deploys the result with GitHub Pages. No binaries or generated
-indexes are committed by the workflow — input files are the source of truth.
+`main`, then publishes the generated files to a fresh `gh-pages` branch. The
+workflow does not commit generated indexes to `main` — input files are the
+source of truth. A GitHub Pages site can serve the same `gh-pages` branch.
 
 Generated files include:
 
@@ -138,13 +146,18 @@ temporary directory. They do not upload or publish anything.
 ## Configuration
 
 Edit `repo.json` to change the source name, description, tint colour, author,
-or icon/header paths. `baseUrl` must match the public Pages URL unless you pass
-`--base-url`. To use a custom domain, update `baseUrl` too.
+or icon/header paths. `baseUrl` is the raw URL prefix where generated files are
+served unless you pass `--base-url`. If you enable Pages or a custom domain,
+you can point `baseUrl` there instead.
 
 ## Limits and notes
 
-- GitHub Pages is static hosting, with a recommended published-site size of
-  about 1 GB. Large IPA collections should use GitHub Releases or another host.
+- Generated files are force-pushed to `gh-pages` as a single fresh commit on
+  each build, so that branch does not accumulate old binaries. Your `main`
+  history still keeps every version you commit. GitHub blocks individual files
+  over 100 MB, so split or avoid IPAs above that size.
+- The pretty landing page depends on GitHub Pages. The raw source URLs work
+  independently of Pages.
 - Repos are unsigned by default. Sileo/Zebra can still add them; signing would
   need a private key kept in GitHub Actions secrets.
 - This project is MIT licensed. That license covers the generator and site
