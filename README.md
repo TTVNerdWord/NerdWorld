@@ -4,7 +4,7 @@ My repo ok.
 
 **Repository:** https://github.com/TTVNerdWord/NerdWorld
 
-**Landing page and source:** https://ttvnnerdword.github.io/NerdWorld/
+**Landing page and source:** https://ttvnerdword.github.io/NerdWorld/
 
 Use the GitHub Pages URLs below when adding a source. The package files are
 also available from the generated `gh-pages` branch on GitHub's raw CDN as a
