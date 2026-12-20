@@ -3,51 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NerdWorld — tweaks and sideloadable apps from NerdWord.">
+  <title>NerdWorld — apps and tweaks for iOS</title>
+  <meta name="description" content="NerdWorld is NerdWord's source for iOS tweaks, rootless packages, and sideloadable apps. Add it in AltStore, SideStore, Sileo, Zebra, ESign, Feather, Scarlet, or GBox.">
   <meta name="theme-color" content="#080b19">
-  <title>NerdWorld</title>
+  <link rel="canonical" href="https://ttvnerdword.github.io/NerdWorld/">
+  <meta property="og:title" content="NerdWorld — apps and tweaks for iOS">
+  <meta property="og:description" content="Tweaks, rootless packages, and sideloadable apps from NerdWord.">
+  <meta property="og:image" content="https://ttvnerdword.github.io/NerdWorld/assets/screenshot.png">
+  <meta property="og:url" content="https://ttvnerdword.github.io/NerdWorld/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="glow glow-one"></div>
-  <div class="glow glow-two"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="hero shell">
-    <img class="logo" src="assets/icon.png" alt="NerdWorld icon" width="112" height="112">
-    <div class="hero-copy">
-      <p class="eyebrow">Independent iOS repository</p>
-      <h1>Nerd<span>World</span></h1>
-      <p class="lede">Tweaks, apps, and experiments from NerdWord.</p>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" width="32" height="32" alt="">
+        <span>NerdWorld</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#sources">Sources</a>
+        <a href="#apps">Apps</a>
+        <a href="#packages">Packages</a>
+        <a href="#tweaks">Tweaks</a>
+        <a class="nav-github" href="https://github.com/TTVNerdWord/NerdWorld">GitHub ↗</a>
+      </nav>
     </div>
-    <a class="button button-quiet" id="github-link" href="https://github.com/TTVNerdWord/NerdWorld">View on GitHub</a>
   </header>
 
-  <main class="shell">
-    <section aria-labelledby="add-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Choose your client</p>
-          <h2 id="add-heading">Add NerdWorld</h2>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent iOS repository</p>
+        <h1>Apps and tweaks<br><span class="accent">for iOS.</span></h1>
+        <p class="lead">NerdWorld is an automatically updated source for NerdWord's rootless packages and sideloadable apps. Copy one URL for your client, or browse everything available below.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#sources">Add NerdWorld</a>
+          <a class="btn btn-ghost" href="https://github.com/TTVNerdWord/NerdWorld">View on GitHub</a>
         </div>
-        <p class="section-note">Copy one of these URLs and add it as a source in the matching app.</p>
+        <p class="fineprint">AltStore / SideStore · Sileo / Zebra · ESign · Feather · Scarlet · GBox</p>
       </div>
+      <figure class="hero-shot">
+        <div class="window-glow" aria-hidden="true"></div>
+        <div class="repo-panel" role="img" aria-label="NerdWorld icon with labels for apps, packages, and dylib tweaks">
+          <div class="repo-panel-top" aria-hidden="true"><span></span><span></span><span></span><span class="repo-label">NerdWorld source</span></div>
+          <div class="repo-panel-body">
+            <img src="assets/icon.png" width="132" height="132" alt="">
+            <p class="repo-panel-name">NerdWorld</p>
+            <p class="repo-panel-text">Tweaks, apps, and more from NerdWord.</p>
+            <div class="repo-tags"><span>Apps</span><span>Packages</span><span>Dylibs</span></div>
+          </div>
+        </div>
+        <figcaption>One source for apps, jailbreak packages, and raw dylib tweaks.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sources" class="wrap" aria-labelledby="add-heading">
+      <p class="section-kicker">Choose your client</p>
+      <h2 id="add-heading">Add NerdWorld</h2>
+      <p class="section-intro">Copy one of these URLs and add it as a source in the matching app.</p>
 
       <div class="source-grid">
         <article class="source-card">
-          <div class="card-top"><span class="icon-badge purple">A</span><h3>AltStore · SideStore · LiveContainer</h3></div>
+          <div class="card-top"><span class="source-mark">A</span><h3>AltStore · SideStore · LiveContainer</h3></div>
           <p>AltStore-style app source. SideStore and LiveContainer read the same <code>apps.json</code>.</p>
           <div class="url-row"><code id="alt-url">apps.json</code><button class="copy-button" type="button" data-copy-target="alt-url" aria-label="Copy AltStore source URL">Copy</button></div>
         </article>
 
         <article class="source-card">
-          <div class="card-top"><span class="icon-badge blue">S</span><h3>Sileo · Zebra · APT</h3></div>
+          <div class="card-top"><span class="source-mark blue">S</span><h3>Sileo · Zebra · APT</h3></div>
           <p>Package repository for rootless debs and auto-packaged dylib tweaks.</p>
           <div class="url-row"><code id="apt-url">./</code><button class="copy-button" type="button" data-copy-target="apt-url" aria-label="Copy APT repository URL">Copy</button></div>
         </article>
 
         <article class="source-card">
-          <div class="card-top"><span class="icon-badge orange">E</span><h3>ESign</h3></div>
+          <div class="card-top"><span class="source-mark orange">E</span><h3>ESign</h3></div>
           <p>The ESign-compatible app source with the latest IPA for each app.</p>
           <div class="url-row"><code id="esign-url">esign.json</code><button class="copy-button" type="button" data-copy-target="esign-url" aria-label="Copy ESign source URL">Copy</button></div>
         </article>
@@ -56,46 +91,46 @@
       <details class="more-sources">
         <summary>Also available for Feather, Scarlet, and GBox</summary>
         <div class="mini-grid">
-          <div class="mini-source"><h4>Feather</h4><div class="url-row"><code id="feather-url">feather.json</code><button class="copy-button" type="button" data-copy-target="feather-url">Copy</button></div></div>
-          <div class="mini-source"><h4>Scarlet</h4><div class="url-row"><code id="scarlet-url">scarlet.json</code><button class="copy-button" type="button" data-copy-target="scarlet-url">Copy</button></div></div>
-          <div class="mini-source"><h4>GBox</h4><div class="url-row"><code id="gbox-url">gbox.json</code><button class="copy-button" type="button" data-copy-target="gbox-url">Copy</button></div></div>
+          <div class="mini-source"><h4>Feather</h4><div class="url-row"><code id="feather-url">feather.json</code><button class="copy-button" type="button" data-copy-target="feather-url" aria-label="Copy Feather source URL">Copy</button></div></div>
+          <div class="mini-source"><h4>Scarlet</h4><div class="url-row"><code id="scarlet-url">scarlet.json</code><button class="copy-button" type="button" data-copy-target="scarlet-url" aria-label="Copy Scarlet source URL">Copy</button></div></div>
+          <div class="mini-source"><h4>GBox</h4><div class="url-row"><code id="gbox-url">gbox.json</code><button class="copy-button" type="button" data-copy-target="gbox-url" aria-label="Copy GBox source URL">Copy</button></div></div>
         </div>
       </details>
     </section>
 
-    <section aria-labelledby="apps-heading">
-      <div class="section-heading">
+    <section id="apps" class="wrap" aria-labelledby="apps-heading">
+      <div class="listing-head">
         <div>
-          <p class="eyebrow">Sideload</p>
+          <p class="section-kicker">Sideload</p>
           <h2 id="apps-heading">Apps</h2>
         </div>
-        <p class="section-note"><span id="app-count">0</span> in the source</p>
+        <p class="listing-count"><span id="app-count">0</span> in the source</p>
       </div>
       <div class="items" id="app-list">
         <p class="empty">Loading apps…</p>
       </div>
     </section>
 
-    <section aria-labelledby="packages-heading">
-      <div class="section-heading">
+    <section id="packages" class="wrap" aria-labelledby="packages-heading">
+      <div class="listing-head">
         <div>
-          <p class="eyebrow">Jailbreak</p>
+          <p class="section-kicker">Jailbreak</p>
           <h2 id="packages-heading">Packages</h2>
         </div>
-        <p class="section-note"><span id="package-count">0</span> for Sileo / Zebra</p>
+        <p class="listing-count"><span id="package-count">0</span> for Sileo / Zebra</p>
       </div>
       <div class="items" id="package-list">
         <p class="empty">Loading packages…</p>
       </div>
     </section>
 
-    <section aria-labelledby="tweaks-heading">
-      <div class="section-heading">
+    <section id="tweaks" class="wrap" aria-labelledby="tweaks-heading">
+      <div class="listing-head">
         <div>
-          <p class="eyebrow">Raw libraries</p>
+          <p class="section-kicker">Raw libraries</p>
           <h2 id="tweaks-heading">Dylib tweaks</h2>
         </div>
-        <p class="section-note"><span id="dylib-count">0</span> available to download</p>
+        <p class="listing-count"><span id="dylib-count">0</span> available to download</p>
       </div>
       <div class="items" id="dylib-list">
         <p class="empty">Loading tweaks…</p>
@@ -103,8 +138,19 @@
     </section>
   </main>
 
-  <footer class="shell footer">
-    <p>NerdWorld</p>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="footer-brand">
+        <img src="assets/icon.png" width="24" height="24" alt="">
+        <span>NerdWorld</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://github.com/TTVNerdWord/NerdWorld">Source</a>
+        <a href="https://github.com/TTVNerdWord/NerdWorld/releases">Releases</a>
+        <a href="https://github.com/TTVNerdWord/NerdWorld/issues">Issues</a>
+      </nav>
+      <p class="copyright">MIT licensed · Built by TTVNerdWord</p>
+    </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
