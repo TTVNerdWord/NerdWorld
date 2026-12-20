@@ -48,6 +48,9 @@ python tests\test_build_repo.py
 ```
 
 `--base-url` overrides the public URL from `repo.json`. Use it for local builds that should not point at the live site.
+## Why?
+
+A friend saw the release of NetTools and said "Well I dont wanna go to a Github for every update", So, I used a skeleton from a previous project to make my own iOS repo. This lets it auto update tweaks in the package managers, and is overall more organized.
 
 ## License
 
