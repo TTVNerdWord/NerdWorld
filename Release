@@ -1,0 +1,29 @@
+Origin: NerdWorld
+Label: NerdWorld
+Suite: stable
+Codename: ios
+Version: 1.0
+Components: main
+Architectures: iphoneos-arm64
+Description: NerdWorld is an automatically updated home for NerdWord's iOS tweaks and sideloadable apps.
+Date: Sun, 20 Dec 2026 09:32:56 GMT
+MD5Sum:
+ f0ebad7e1d60a9084c9af73f3c1c5a43 2171 Packages
+ 8317ea6dc88f430ac343e28d52e1fbf0 1151 Packages.gz
+ dd88944993c7fe9f94c2245f52642221 1248 Packages.bz2
+ 3b990df03bf21c3545bee949a7c5cd79 1232 Packages.xz
+SHA1:
+ bdf9ec013058168382e7a010114d8a725c94d821 2171 Packages
+ 2d425a8459468b43dccdcd67c1f9d0c154fccceb 1151 Packages.gz
+ fe924a0bf482ab3b685331975377c1ec13469e82 1248 Packages.bz2
+ 7f064e57ca3e962ec972768eee3c4f51bd3d23eb 1232 Packages.xz
+SHA256:
+ 708d5b7016e05158856f9be0f4fcf7a4d11ef58a8e52062980e6fce49805ccb9 2171 Packages
+ 71314289001c68a1723f021e244c55decc14ae1ca536e97207976eb026414c57 1151 Packages.gz
+ 9d7f2232938c1d0942f21ef355affd0f362139efc8c1cf5f9a59871b1b8d183f 1248 Packages.bz2
+ 48fe56b9881ca35db51341675d306019bdc080f4f72ee130da4634cb8269c380 1232 Packages.xz
+SHA512:
+ 33af11e37314d4e75e199e48136079083cb31afb24bff3da73cac53ad24a6b04326425414fcf50e0981a1041dec4627533248a984ddcb2efdd530325d82f96c8 2171 Packages
+ 9cd9d57968dc854d0596974f7fc2c86dd872e48eae5e05f82e654a0374d0be066f9cb9e62dbbe1f8913be43cc115cf7ea0c33ab7704bf5e36dfac129a0c50e3a 1151 Packages.gz
+ 5a8dd82d162fcfe26e3a03f1f53cc01b44a896f19181c0c13b34293f20ab5df6caa795d1981877d11614f6c247b3950c8bbdfdef0174989dda9ce9e1b259dd42 1248 Packages.bz2
+ 87e2bdbbd1000d449a53f0e43be3adcbfae2a53a26d527fe5681dcc3be3f5c9f73d61bf0013df1349bb254d8ce4d2b9330f52ab70b84b52d999540e1a6e6e4e0 1232 Packages.xz

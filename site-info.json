@@ -1,0 +1,15 @@
+{
+  "name": "NerdWorld",
+  "baseUrl": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages",
+  "website": "https://ttvnerdword.github.io/NerdWorld/",
+  "updatedAt": "2026-12-20T09:32:56Z",
+  "sources": {
+    "apt": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/",
+    "apps": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/apps.json",
+    "esign": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/esign.json",
+    "feather": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/feather.json",
+    "scarlet": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/scarlet.json",
+    "gbox": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/gbox.json",
+    "tweaks": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/tweaks.json"
+  }
+}

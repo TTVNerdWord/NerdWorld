@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-20T09:32:56Z",
+  "packages": [
+    {
+      "package": "com.nerdword.cyphervault",
+      "name": "Cypher Vault",
+      "version": "2.2.0",
+      "architecture": "iphoneos-arm64",
+      "section": "Security",
+      "description": "Secure offline text vault and cipher workbench for NewTerm 3.",
+      "filename": "com.nerdword.cyphervault_2.2.0_iphoneos-arm64.deb",
+      "size": 28936,
+      "sha256": "5c67f82b7aa5e6363ecd9ea320c976dee7db6c2c8db1c9652e289ce7788bbaac",
+      "iconURL": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/assets/cyphervault.png",
+      "origin": "deb",
+      "downloadURL": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/pool/main/com.nerdword.cyphervault_2.2.0_iphoneos-arm64.deb"
+    },
+    {
+      "package": "com.nerdword.nettools",
+      "name": "NetTools",
+      "version": "1.1.5",
+      "architecture": "iphoneos-arm64",
+      "section": "Networking",
+      "description": "LAN scanner shell tools for NewTerm 3 (rootless)",
+      "filename": "com.nerdword.nettools_1.1.5_iphoneos-arm64.deb",
+      "size": 396664,
+      "sha256": "4bd16d7935faa740056d6283d30efc7fb350ed04a2b13849ab1663facad80e80",
+      "iconURL": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/assets/nettools.png",
+      "origin": "deb",
+      "downloadURL": "https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/pool/main/com.nerdword.nettools_1.1.5_iphoneos-arm64.deb"
+    }
+  ]
+}

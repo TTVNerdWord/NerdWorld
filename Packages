@@ -1,0 +1,43 @@
+Package: com.nerdword.cyphervault
+Name: Cypher Vault
+Author: NerdWord <nerdwordtwitch@gmail.com>
+Maintainer: NerdWord <nerdwordtwitch@gmail.com>
+Depends: python3
+Section: Security
+Description: Secure offline text vault and cipher workbench for NewTerm 3.
+ Stores encrypted text entries in one authenticated vault file. Supports
+ optional per-record passwords, folders, single-use entries, audit history,
+ classical ciphers, and encodings. The same Python core runs on Windows CMD.
+Architecture: iphoneos-arm64
+Version: 2.2.0
+Installed-Size: 132
+Icon: https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/assets/cyphervault.png
+Filename: pool/main/com.nerdword.cyphervault_2.2.0_iphoneos-arm64.deb
+Size: 28936
+MD5sum: b0eae46734700f0d3a80231032dc79bf
+SHA1: 1037dcf2cf5bb487ec16048fe2c91096177adb22
+SHA256: 5c67f82b7aa5e6363ecd9ea320c976dee7db6c2c8db1c9652e289ce7788bbaac
+SHA512: 73eea259eb62888fc2504ea67bfb7bc3fb32b06faa1c1ba5f7216d9b7004939e9e4ec4d25b2e17da305678cc925d30f37e513bc64ac1e37f4c694ac613b8a081
+Package: com.nerdword.nettools
+Name: NetTools
+Author: NerdWord <nerdwordtwitch@gmail.com>
+Maintainer: NerdWord <nerdwordtwitch@gmail.com>
+Depends: nmap, curl, netcat, coreutils, zsh | bash
+Recommends: inetutils, tcpdump
+Section: Networking
+Homepage: https://github.com/TTVNerdWord/NetTools
+Description: LAN scanner shell tools for NewTerm 3 (rootless)
+ Scan your Wi-Fi for devices, open ports, operating systems and web services.
+ Commands work right after install with no setup, and nethelp lists them all.
+ Root is required for every command except nethelp, and results are saved to /var/mobile/Documents/NetTools.
+Architecture: iphoneos-arm64
+Version: 1.1.5
+Installed-Size: 1428
+Icon: https://raw.githubusercontent.com/TTVNerdWord/NerdWorld/gh-pages/assets/nettools.png
+Filename: pool/main/com.nerdword.nettools_1.1.5_iphoneos-arm64.deb
+Size: 396664
+MD5sum: 88ee7d9d74447f7479007b0fc07a5c86
+SHA1: 5cb8f1fcede0f31afa22bf9974a5d67aebcddee6
+SHA256: 4bd16d7935faa740056d6283d30efc7fb350ed04a2b13849ab1663facad80e80
+SHA512: f135b068836b3757c469189ccf8f7ec3ae8d917ad24adc3fcc02cc5fa5227871f355ff481952d6c24f8c9907ca61d32a0f061e7b4307c36c9f43273c0e4b6e49
+
